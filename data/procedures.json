@@ -1,0 +1,196 @@
+{
+  "name": "Common dental procedures: average US cash prices and usual coverage class",
+  "version": "1.0.0",
+  "updated": "2026-11-27",
+  "license": "CC-BY-4.0",
+  "attribution": "Dental Coverage Guide (https://dentalcoverageguide.com/)",
+  "notes": [
+    "Fees are national average cash prices before insurance, as published by the source on the date accessed. Your dentist's fee and your plan's allowed fee will differ.",
+    "The coverage class is the one most plans use. Some plans classify root canals, oral surgery and periodontal treatment as major instead of basic, and many plans exclude night guards and implants. Always check your plan's schedule of benefits.",
+    "Procedure names are plain-language descriptions, not official CDT code descriptors."
+  ],
+  "procedures": [
+    {
+      "id": "exam-cleaning",
+      "name": "Routine exam and cleaning",
+      "class": "preventive",
+      "fee": 203,
+      "unit": "visit",
+      "classNote": "Most plans cover two per year.",
+      "source": {
+        "name": "Guardian Life: Cost of dental procedures without insurance (2024 average)",
+        "url": "https://www.guardianlife.com/dental-insurance/cost-of-procedures-without-insurance",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/what-does-dental-insurance-cover/"
+    },
+    {
+      "id": "filling-composite",
+      "name": "Filling (tooth-colored composite)",
+      "class": "basic",
+      "fee": 226,
+      "unit": "tooth",
+      "classNote": "On back teeth, some plans pay only the cheaper amalgam rate.",
+      "source": {
+        "name": "Guardian Life: Cost of dental procedures without insurance",
+        "url": "https://www.guardianlife.com/dental-insurance/cost-of-procedures-without-insurance",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/does-dental-insurance-cover-fillings/"
+    },
+    {
+      "id": "extraction-simple",
+      "name": "Simple tooth extraction",
+      "class": "basic",
+      "fee": 177,
+      "unit": "tooth",
+      "classNote": "",
+      "source": {
+        "name": "Guardian Life: Cost of dental procedures without insurance",
+        "url": "https://www.guardianlife.com/dental-insurance/cost-of-procedures-without-insurance",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/what-does-dental-insurance-cover/"
+    },
+    {
+      "id": "extraction-wisdom",
+      "name": "Wisdom tooth extraction (surgical)",
+      "class": "basic",
+      "fee": 363,
+      "unit": "tooth",
+      "classNote": "Depending on the procedure code, plans treat surgical removal as basic or major. Full bony impactions are usually major and cost more ($835 average at the same source).",
+      "source": {
+        "name": "Guardian Life: Cost of dental procedures without insurance",
+        "url": "https://www.guardianlife.com/dental-insurance/cost-of-procedures-without-insurance",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/does-dental-insurance-cover-wisdom-teeth-removal/"
+    },
+    {
+      "id": "deep-cleaning-quadrant",
+      "name": "Deep cleaning (scaling and root planing), per quadrant",
+      "class": "basic",
+      "fee": 242,
+      "unit": "quadrant",
+      "classNote": "A full mouth is four quadrants. The plans we checked treat it as basic, but waiting periods differ.",
+      "source": {
+        "name": "CareCredit: Scaling and root planing cost (national average)",
+        "url": "https://www.carecredit.com/well-u/health-wellness/scaling-and-root-planing-cost-financing/",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/dental-insurance-deep-cleaning-periodontal/"
+    },
+    {
+      "id": "root-canal-front",
+      "name": "Root canal, front tooth",
+      "class": "basic",
+      "fee": 905,
+      "unit": "tooth",
+      "classNote": "Some plans classify root canals as major, with a longer waiting period.",
+      "source": {
+        "name": "CareCredit: What is a root canal (national average by tooth)",
+        "url": "https://www.carecredit.com/well-u/health-wellness/what-is-a-root-canal/",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/root-canal-cost-with-insurance/"
+    },
+    {
+      "id": "root-canal-premolar",
+      "name": "Root canal, premolar",
+      "class": "basic",
+      "fee": 1023,
+      "unit": "tooth",
+      "classNote": "Some plans classify root canals as major, with a longer waiting period.",
+      "source": {
+        "name": "CareCredit: What is a root canal (national average by tooth)",
+        "url": "https://www.carecredit.com/well-u/health-wellness/what-is-a-root-canal/",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/root-canal-cost-with-insurance/"
+    },
+    {
+      "id": "root-canal-molar",
+      "name": "Root canal, molar",
+      "class": "basic",
+      "fee": 1220,
+      "unit": "tooth",
+      "classNote": "Some plans classify root canals as major, with a longer waiting period. A crown often follows.",
+      "source": {
+        "name": "CareCredit: What is a root canal (national average by tooth)",
+        "url": "https://www.carecredit.com/well-u/health-wellness/what-is-a-root-canal/",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/root-canal-cost-with-insurance/"
+    },
+    {
+      "id": "crown-porcelain",
+      "name": "Crown (porcelain)",
+      "class": "major",
+      "fee": 1399,
+      "unit": "tooth",
+      "classNote": "Excludes the first visit, extraction and follow-up fees.",
+      "source": {
+        "name": "CareCredit: Dental crown cost (national average by type)",
+        "url": "https://www.carecredit.com/well-u/health-wellness/dental-crown-cost-dental-crown-financing/",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/dental-crown-cost-with-insurance/"
+    },
+    {
+      "id": "crown-porcelain-metal",
+      "name": "Crown (porcelain fused to metal)",
+      "class": "major",
+      "fee": 1114,
+      "unit": "tooth",
+      "classNote": "Excludes the first visit, extraction and follow-up fees.",
+      "source": {
+        "name": "CareCredit: Dental crown cost (national average by type)",
+        "url": "https://www.carecredit.com/well-u/health-wellness/dental-crown-cost-dental-crown-financing/",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/dental-crown-cost-with-insurance/"
+    },
+    {
+      "id": "dentures-immediate",
+      "name": "Dentures (immediate)",
+      "class": "major",
+      "fee": 2178,
+      "unit": "set",
+      "classNote": "",
+      "source": {
+        "name": "Guardian Life: Cost of dental procedures without insurance",
+        "url": "https://www.guardianlife.com/dental-insurance/cost-of-procedures-without-insurance",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/does-delta-dental-cover-dentures/"
+    },
+    {
+      "id": "implant",
+      "name": "Dental implant",
+      "class": "major",
+      "fee": 2695,
+      "unit": "tooth",
+      "classNote": "Many plans exclude implants. Ask your dentist whether the quote includes the abutment and crown, which can add thousands.",
+      "source": {
+        "name": "Guardian Life: Cost of dental procedures without insurance",
+        "url": "https://www.guardianlife.com/dental-insurance/cost-of-procedures-without-insurance",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/dental-insurance-cost-for-implants/"
+    },
+    {
+      "id": "night-guard",
+      "name": "Night guard (dentist-made)",
+      "class": "major",
+      "fee": 611,
+      "unit": "guard",
+      "classNote": "Many plans exclude night guards or limit them to one every few years.",
+      "source": {
+        "name": "Guardian Life: Cost of dental procedures without insurance (mouth guard)",
+        "url": "https://www.guardianlife.com/dental-insurance/cost-of-procedures-without-insurance",
+        "accessed": "2026-11-27"
+      },
+      "guide": "https://dentalcoverageguide.com/night-guard-cost-with-insurance/"
+    }
+  ]
+}

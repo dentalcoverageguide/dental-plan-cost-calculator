@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dental Plan Cost Calculator: insurance vs. discount plan vs. cash</title>
+  <meta name="description" content="Free, open-source calculator that shows what a year of dental care really costs with dental insurance, a discount plan or cash, including deductibles, waiting periods and the annual maximum.">
+  <link rel="canonical" href="https://dentalcoverageguide.github.io/dental-plan-cost-calculator/">
+  <meta property="og:title" content="Dental Plan Cost Calculator">
+  <meta property="og:description" content="See what a year of dental care costs with insurance, a discount plan or cash. Deductibles, waiting periods and annual maximums included.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Dental Plan Cost Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "isAccessibleForFree": true,
+    "creator": { "@type": "Organization", "name": "Dental Coverage Guide", "url": "https://dentalcoverageguide.com/" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Free and open source</p>
+      <h1>Dental Plan Cost Calculator</h1>
+      <p class="lede">Add the dental work you expect this year. The calculator shows what you would pay in total with a dental insurance plan, a dental discount plan, or paying cash, after premiums, the deductible, waiting periods and the annual maximum.</p>
+      <div class="tabs" role="tablist" aria-label="Calculator views">
+        <button class="tab" role="tab" id="tab-cost" aria-controls="panel-cost" aria-selected="true">Yearly cost</button>
+        <button class="tab" role="tab" id="tab-wait" aria-controls="panel-wait" aria-selected="false" tabindex="-1">Waiting periods</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="panel-cost" role="tabpanel" aria-labelledby="tab-cost" class="panel">
+      <div class="layout">
+        <div class="inputs">
+          <section class="card" aria-labelledby="h-treat">
+            <div class="card-head">
+              <h2 id="h-treat">1. Dental work this year</h2>
+              <p class="hint">Fees start at the national average cash price. Replace them with your dentist's quote when you have one. "Month" is the month of coverage the work happens in (1 = first month).</p>
+            </div>
+            <div id="treatments" class="treatments"></div>
+            <div class="add-row">
+              <label class="sr-only" for="add-procedure">Procedure to add</label>
+              <select id="add-procedure"></select>
+              <button type="button" id="add-btn" class="btn">Add</button>
+              <button type="button" id="custom-btn" class="btn btn-ghost">Add custom item</button>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="h-plan">
+            <div class="card-head">
+              <h2 id="h-plan">2. Your dental insurance plan</h2>
+              <p class="hint">The starting values are an example PPO plan, not a quote. Copy the numbers from the plan's summary of benefits.</p>
+            </div>
+            <div id="plan-a"></div>
+            <label class="toggle">
+              <input type="checkbox" id="compare-b">
+              <span>Compare a second insurance plan</span>
+            </label>
+            <div id="plan-b" hidden></div>
+          </section>
+
+          <section class="card" aria-labelledby="h-disc">
+            <div class="card-head">
+              <h2 id="h-disc">3. Dental discount plan</h2>
+              <p class="hint">A discount plan is not insurance. You pay a membership fee and get reduced prices at participating dentists, with no deductible, waiting period or annual maximum.</p>
+            </div>
+            <div class="grid-2">
+              <label class="field">
+                <span>Membership fee per month</span>
+                <span class="money"><input type="number" id="disc-fee" min="0" step="1" inputmode="decimal"></span>
+              </label>
+              <label class="field">
+                <span>Average discount off the fee</span>
+                <span class="pct"><input type="number" id="disc-pct" min="0" max="100" step="1" inputmode="decimal"></span>
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <aside class="results" aria-labelledby="h-results">
+          <div class="card results-card">
+            <h2 id="h-results">Your total for the year</h2>
+            <div id="summary" aria-live="polite"></div>
+            <div id="bars" class="bars"></div>
+            <div id="insight" class="insight"></div>
+            <details class="breakdown" open>
+              <summary>Visit-by-visit breakdown</summary>
+              <div id="breakdown"></div>
+            </details>
+            <div class="actions">
+              <button type="button" id="share-btn" class="btn btn-ghost">Copy link to this scenario</button>
+              <button type="button" id="reset-btn" class="btn btn-ghost">Reset</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="panel-wait" role="tabpanel" aria-labelledby="tab-wait" class="panel" hidden>
+      <div class="layout">
+        <div class="inputs">
+          <section class="card" aria-labelledby="h-wait">
+            <div class="card-head">
+              <h2 id="h-wait">When does my coverage start?</h2>
+              <p class="hint">Enter your plan's start date and its waiting periods. You will see the first day each kind of care is covered and when the annual maximum resets.</p>
+            </div>
+            <div class="grid-2">
+              <label class="field">
+                <span>Coverage start date</span>
+                <input type="date" id="w-start">
+              </label>
+              <label class="field">
+                <span>Benefit year</span>
+                <select id="w-year">
+                  <option value="calendar">Calendar year (resets January 1)</option>
+                  <option value="policy">Policy year (resets on the anniversary)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Basic care waiting period</span>
+                <span class="unit" data-unit="months"><input type="number" id="w-basic" min="0" max="24" step="1"></span>
+              </label>
+              <label class="field">
+                <span>Major care waiting period</span>
+                <span class="unit" data-unit="months"><input type="number" id="w-major" min="0" max="24" step="1"></span>
+              </label>
+            </div>
+          </section>
+        </div>
+        <aside class="results">
+          <div class="card results-card">
+            <h2>Your coverage timeline</h2>
+            <ol id="timeline" class="timeline" aria-live="polite"></ol>
+            <div id="w-insight" class="insight"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card method" aria-labelledby="h-method">
+      <h2 id="h-method">How the math works</h2>
+      <ol>
+        <li><strong>Premiums:</strong> the monthly premium times 12.</li>
+        <li><strong>Waiting period:</strong> work done before a class of care is covered is paid in full by you and does not count toward the deductible.</li>
+        <li><strong>Deductible:</strong> you pay it first on basic and major care. Most plans waive it for preventive care. Tick the box if yours does not.</li>
+        <li><strong>Coinsurance:</strong> the plan pays its percentage of what is left of the fee.</li>
+        <li><strong>Annual maximum:</strong> visits are counted in month order, and once the plan has paid its maximum you pay the rest.</li>
+      </ol>
+      <p>The calculator assumes your dentist is in the plan's network and charges the fee you enter. Out of network, the plan pays its percentage of its own allowed fee and the dentist can bill you the difference. Read <a href="https://dentalcoverageguide.com/in-network-vs-out-of-network-dentist/">in-network vs. out-of-network dentists</a> for how that works, and <a href="https://dentalcoverageguide.com/how-to-calculate-dental-plan-costs/">how to calculate what a dental plan really costs</a> for the same math worked by hand.</p>
+      <p>Average fees come from <a href="https://www.carecredit.com/well-u/health-wellness/dental-crown-cost-dental-crown-financing/" rel="nofollow noopener">CareCredit</a> and <a href="https://www.guardianlife.com/dental-insurance/cost-of-procedures-without-insurance" rel="nofollow noopener">Guardian Life</a>, listed per procedure in the <a href="data/procedures.json">open data file</a>. The example plan uses the National Association of Dental Plans' <a href="https://www.nadp.org/about-dental-plans-care/understanding-dental-benefits/" rel="nofollow noopener">average individual PPO premium of $41.76 a month</a>, a $50 deductible, a $1,500 annual maximum and the common 100/80/50 coinsurance split.</p>
+      <p class="disclaimer">This is an estimate for planning, not a quote or advice. Plans differ in how they classify procedures, in frequency limits and in exclusions. Ask your dentist for a pre-treatment estimate before major work.</p>
+    </section>
+
+    <section class="card embed" aria-labelledby="h-embed">
+      <h2 id="h-embed">Put this calculator on your site</h2>
+      <p>Free to embed. Please keep the credit line under the frame.</p>
+      <textarea id="embed-code" readonly rows="4" aria-label="Embed code"></textarea>
+      <button type="button" id="embed-copy" class="btn btn-ghost">Copy embed code</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built and maintained by <a href="https://dentalcoverageguide.com/">Dental Coverage Guide</a>, an independent guide to buying dental insurance on your own. Read our guides to <a href="https://dentalcoverageguide.com/dental-insurance-waiting-period-guide/">waiting periods</a>, <a href="https://dentalcoverageguide.com/what-is-annual-maximum-dental-insurance/">annual maximums</a> and <a href="https://dentalcoverageguide.com/dental-discount-plan-vs-insurance/">discount plans vs. insurance</a>.</p>
+      <p class="small">Code: MIT license. Data: CC BY 4.0. <a href="https://github.com/dentalcoverageguide/dental-plan-cost-calculator">Source on GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

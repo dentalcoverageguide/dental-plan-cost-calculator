@@ -1,0 +1,13 @@
+{
+  "name": "dental-plan-cost-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare a year of dental costs with insurance, a discount plan or cash.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "build:csv": "node scripts/build-csv.mjs",
+    "serve": "npx --yes serve@14.2.4 ."
+  }
+}
