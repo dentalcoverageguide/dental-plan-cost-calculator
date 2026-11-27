@@ -9,7 +9,7 @@ Monthly premiums only tell you part of the cost. The bill also depends on the de
 ## What it does
 
 - **Yearly cost:** compares one or two insurance plans, a discount plan and paying cash. It shows premiums and what you pay at the dentist, plus a visit-by-visit breakdown that marks visits inside a waiting period, where the deductible applies and where the annual maximum runs out.
-- **Waiting periods:** enter a start date and see the first day preventive, basic and major care are covered, and when the annual maximum resets.
+- **Waiting periods:** enter a start date and see the first day preventive, basic and major care are covered, and when the annual maximum resets. Link straight to it with [`?tab=waiting`](https://dentalcoverageguide.github.io/dental-plan-cost-calculator/?tab=waiting).
 - **Shareable scenarios:** the whole scenario lives in the URL, so you can send it to someone.
 - **Embeddable:** you can put it on your own site with an iframe (see below).
 - No accounts, cookies, tracking or server. All calculation runs in your browser.

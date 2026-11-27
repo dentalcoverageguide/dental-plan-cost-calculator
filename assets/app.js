@@ -298,6 +298,8 @@ function setupTabs() {
       next.focus();
     });
   });
+  // Deep link: ?tab=waiting opens the waiting period planner.
+  if (new URLSearchParams(location.search).get('tab') === 'waiting') select($('#tab-wait'));
 }
 
 function setupEmbed() {
